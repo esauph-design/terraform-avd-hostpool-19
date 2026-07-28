@@ -1,5 +1,3 @@
-# output "storage_account_name" {
-#   value = azurerm_storage_account.storage_account.name
 output "host_pool_id" {
   value = azurerm_virtual_desktop_host_pool.host_pool.id
 }
