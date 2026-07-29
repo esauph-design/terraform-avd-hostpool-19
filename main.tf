@@ -1,19 +1,4 @@
-# module "networking" {
-#   source                      = "./modules/networking"
-#   resource_group_name         = var.resource_group_name
-#   location                    = var.location
-#   tags                        = var.tags
-#   virtual_network_name        = var.virtual_network_name
-#   address_space               = var.address_space
-#   network_security_group_name = var.network_security_group_name
-#   subnets                     = var.subnets
-#   security_rules              = var.security_rules
-# }
-# resource "azurerm_resource_group" "resource_group" {
-#   name     = var.resource_group_name
-#   location = var.location
-#   tags     = var.tags
-# }
+
 resource "azurerm_virtual_desktop_host_pool" "host_pool" {
   name                 = var.host_pool_name
   location             = data.azurerm_resource_group.resource_group.location
@@ -23,7 +8,9 @@ resource "azurerm_virtual_desktop_host_pool" "host_pool" {
   friendly_name        = var.friendly_name
   validate_environment = var.validate_environment
   start_vm_on_connect  = var.start_vm_on_connect
-  tags                 = var.tags
+  #This is required to allow Entra ID joined VMs to become AVD Session Hosts
+  custom_rdp_properties = "enablerdsaadauth:i:1;"
+  tags                  = var.tags
 }
 
 resource "azurerm_virtual_desktop_application_group" "application_group" {
